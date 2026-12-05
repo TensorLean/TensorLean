@@ -1477,9 +1477,9 @@ theorem reads_sreg (hL : ThreadEnv L tid env) {s : SReg} (hw : s.width = .w32) {
     first
       | (have hb : ∀ z, (SymTerm.var (.sreg .ctaidX)).eval env = some z → z = L.ctaid.x := fun z hz => by
           have := byVar .ctaidX hz
-          unfold Launch.sregVar at this; split at this
+          simp only [Launch.sregVar] at this; split_ifs at this with hcl
           · simpa using this.symm
-          · simp [Launch.sreg, Launch.rankOf, *, Dim3.pos] at this; omega
+          · simp [Launch.sreg, Launch.rankOf, hcl, Dim3.pos] at this; omega
          have hfit : L.ctaid.x < 2 ^ 32 := by
            have := hL.sregFits .ctaidX _ rfl; simp [SReg.width, Width.bits] at this; omega
          simp only [Launch.sreg, Option.some.injEq] at hv; subst hv
@@ -1487,12 +1487,72 @@ theorem reads_sreg (hL : ThreadEnv L tid env) {s : SReg} (hw : s.width = .w32) {
          · rw [SymTerm.eval_mk2_of_not_pbin _ (by simp)] at hz
            obtain ⟨za, zb, -, hzb, hz⟩ := eval_app2_some hz
            simp only [SymTerm.eval, Option.some.injEq] at hzb; subst hzb
-           simp [Fn2.eval, IBin.eval, hc] at hz
+           simp [Fn2.eval, IBin.eval, ITy.read, hc] at hz
          · simpa using imp_divrem hb hfit hc (Or.inl rfl) z hz)
-      | (simp only [Launch.sreg, Option.some.injEq] at hv; subst hv
-         rw [SymTerm.eval_mk2_of_not_pbin _ (by simp)] at hz
-         obtain ⟨za, zb, hza, hzb, hz⟩ := eval_app2_some hz
-         sorry)
+      | (have hb : ∀ z, (SymTerm.var (.sreg .ctaidY)).eval env = some z → z = L.ctaid.y := fun z hz => by
+          have := byVar .ctaidY hz
+          simp only [Launch.sregVar] at this; split_ifs at this with hcl
+          · simpa using this.symm
+          · simp [Launch.sreg, Launch.rankOf, hcl, Dim3.pos] at this; omega
+         have hfit : L.ctaid.y < 2 ^ 32 := by
+           have := hL.sregFits .ctaidY _ rfl; simp [SReg.width, Width.bits] at this; omega
+         simp only [Launch.sreg, Option.some.injEq] at hv; subst hv
+         by_cases hc : L.cluster.y = 0
+         · rw [SymTerm.eval_mk2_of_not_pbin _ (by simp)] at hz
+           obtain ⟨za, zb, -, hzb, hz⟩ := eval_app2_some hz
+           simp only [SymTerm.eval, Option.some.injEq] at hzb; subst hzb
+           simp [Fn2.eval, IBin.eval, ITy.read, hc] at hz
+         · simpa using imp_divrem hb hfit hc (Or.inl rfl) z hz)
+      | (have hb : ∀ z, (SymTerm.var (.sreg .ctaidZ)).eval env = some z → z = L.ctaid.z := fun z hz => by
+          have := byVar .ctaidZ hz
+          simp only [Launch.sregVar] at this; split_ifs at this with hcl
+          · simpa using this.symm
+          · simp [Launch.sreg, Launch.rankOf, hcl, Dim3.pos] at this; omega
+         have hfit : L.ctaid.z < 2 ^ 32 := by
+           have := hL.sregFits .ctaidZ _ rfl; simp [SReg.width, Width.bits] at this; omega
+         simp only [Launch.sreg, Option.some.injEq] at hv; subst hv
+         by_cases hc : L.cluster.z = 0
+         · rw [SymTerm.eval_mk2_of_not_pbin _ (by simp)] at hz
+           obtain ⟨za, zb, -, hzb, hz⟩ := eval_app2_some hz
+           simp only [SymTerm.eval, Option.some.injEq] at hzb; subst hzb
+           simp [Fn2.eval, IBin.eval, ITy.read, hc] at hz
+         · simpa using imp_divrem hb hfit hc (Or.inl rfl) z hz)
+      | (have hb : ∀ z, (SymTerm.var (.sreg .nctaidX)).eval env = some z → z = L.nctaid.x := fun z hz => by
+          have := byVar .nctaidX hz
+          simpa [Launch.sregVar, Launch.sreg] using this.symm
+         have hfit : L.nctaid.x < 2 ^ 32 := by
+           have := hL.sregFits .nctaidX _ rfl; simp [SReg.width, Width.bits] at this; omega
+         simp only [Launch.sreg, Launch.nclusterid, Option.some.injEq] at hv; subst hv
+         by_cases hc : L.cluster.x = 0
+         · rw [SymTerm.eval_mk2_of_not_pbin _ (by simp)] at hz
+           obtain ⟨za, zb, -, hzb, hz⟩ := eval_app2_some hz
+           simp only [SymTerm.eval, Option.some.injEq] at hzb; subst hzb
+           simp [Fn2.eval, IBin.eval, ITy.read, hc] at hz
+         · simpa using imp_divrem hb hfit hc (Or.inl rfl) z hz)
+      | (have hb : ∀ z, (SymTerm.var (.sreg .nctaidY)).eval env = some z → z = L.nctaid.y := fun z hz => by
+          have := byVar .nctaidY hz
+          simpa [Launch.sregVar, Launch.sreg] using this.symm
+         have hfit : L.nctaid.y < 2 ^ 32 := by
+           have := hL.sregFits .nctaidY _ rfl; simp [SReg.width, Width.bits] at this; omega
+         simp only [Launch.sreg, Launch.nclusterid, Option.some.injEq] at hv; subst hv
+         by_cases hc : L.cluster.y = 0
+         · rw [SymTerm.eval_mk2_of_not_pbin _ (by simp)] at hz
+           obtain ⟨za, zb, -, hzb, hz⟩ := eval_app2_some hz
+           simp only [SymTerm.eval, Option.some.injEq] at hzb; subst hzb
+           simp [Fn2.eval, IBin.eval, ITy.read, hc] at hz
+         · simpa using imp_divrem hb hfit hc (Or.inl rfl) z hz)
+      | (have hb : ∀ z, (SymTerm.var (.sreg .nctaidZ)).eval env = some z → z = L.nctaid.z := fun z hz => by
+          have := byVar .nctaidZ hz
+          simpa [Launch.sregVar, Launch.sreg] using this.symm
+         have hfit : L.nctaid.z < 2 ^ 32 := by
+           have := hL.sregFits .nctaidZ _ rfl; simp [SReg.width, Width.bits] at this; omega
+         simp only [Launch.sreg, Launch.nclusterid, Option.some.injEq] at hv; subst hv
+         by_cases hc : L.cluster.z = 0
+         · rw [SymTerm.eval_mk2_of_not_pbin _ (by simp)] at hz
+           obtain ⟨za, zb, -, hzb, hz⟩ := eval_app2_some hz
+           simp only [SymTerm.eval, Option.some.injEq] at hzb; subst hzb
+           simp [Fn2.eval, IBin.eval, ITy.read, hc] at hz
+         · simpa using imp_divrem hb hfit hc (Or.inl rfl) z hz)
   case ntidX | ntidY | ntidZ =>
     cases hn : L.ntid with
     | none =>
