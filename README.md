@@ -44,7 +44,7 @@ In our [paper](https://arxiv.org/abs/2612.05654), TensorLean evaluated all 143 k
 
 ## Correctness Bugs Found by TensorLean
 
-Below, we share 78 correctness bugs found by TensorLean across FlashAttention-2/-3/-4, DeepGEMM, FlashInfer, Liger Kernel, Triton, TileLang, and TileOPs. All have been reported to developers.
+Below, we share 83 correctness bugs found by TensorLean across FlashAttention-2/-3/-4, DeepGEMM, FlashInfer, Liger Kernel, Triton, TileLang, and TileOPs. All have been reported to developers.
 
 | Library | Issue / PR | Bug Type | Bug Description |
 |---|---|---|---|
@@ -100,11 +100,16 @@ Below, we share 78 correctness bugs found by TensorLean across FlashAttention-2/
 |  | [#530](https://github.com/deepseek-ai/DeepGEMM/issues/530) | Memory access error | SM90 `fp8_fp4_paged_mqa_logits` and metadata kernels read out of bounds when all `context_lens == 0` |
 |  | [#532](https://github.com/deepseek-ai/DeepGEMM/pull/532) | Numerical bug, Memory access error, Data race | 32-bit unsigned index overflow on `sqr_sum` in SM90/SM100 `tf32_hc_prenorm_gemm` when `num_splits * m > 2^32` |
 |  | [#595](https://github.com/deepseek-ai/DeepGEMM/pull/595) | Data race | Latent cross-CTA WAR race on SM100 MegaMoE L1/L2 ring-buffer reuse: missing release and `fence.proxy.async.global` |
+|  | [#596](https://github.com/deepseek-ai/DeepGEMM/pull/596) | Data race, Non-termination | Latent cross-CTA WAR race and deadlock in SM100 BF16 MegaMoE: `expert_recv_count_sum` is cleared by workspace cleanup before delayed dispatch warps call `fetch_expert_recv_count` |
 | [FlashInfer](https://github.com/flashinfer-ai/flashinfer) | [#11239](https://github.com/flashinfer-ai/flashinfer/issues/11239) | Incorrect algorithm implementation | SM100 Mamba `selective_state_update` ignores `dst_state_batch_indices` and `num_accepted_tokens` at batch size >= 32 under `algorithm="auto"` |
 |  | [#11240](https://github.com/flashinfer-ai/flashinfer/issues/11240) | Memory access error | CUTLASS MLA `run()` uses width as row stride for sliced `page_table` views, returning wrong results |
 |  | [#11241](https://github.com/flashinfer-ai/flashinfer/issues/11241) | Numerical bug | SM100 `group_gemm_fp8_nt_groupwise` with 128-row scales applies the wrong scale block when a group starts inside a 128-row block |
 |  | [#11242](https://github.com/flashinfer-ai/flashinfer/issues/11242) | Memory access error | Fused DiT LayerNorm ignores the 3D batch stride of sliced `gate` views, reading gate rows from the wrong batch |
 |  | [#11243](https://github.com/flashinfer-ai/flashinfer/issues/11243) | Memory access error | `concat_mla_k` shifts head stride by `>> 2` without checking alignment, producing wrong rows when `k_nope.stride(1)` is not a multiple of 4 |
+|  | [#11299](https://github.com/flashinfer-ai/flashinfer/issues/11299) | Data race, Incorrect algorithm implementation | `BatchPrefillWithPagedKVCacheWrapper.plan` produces negative KV lengths for 0-page requests, causing a cross-CTA write-write race in `SegmentPackBitsKernel` that corrupts other requests' custom masks |
+|  | [#11300](https://github.com/flashinfer-ai/flashinfer/issues/11300) | Memory access error, Incorrect algorithm implementation | `BatchPrefillWithPaged/RaggedKVCacheWrapper.plan` passes bit-offset `mask_indptr` instead of byte-offset for `packed_custom_mask`, causing 8x out-of-bounds reads for every `batch_idx >= 1` |
+|  | [#11302](https://github.com/flashinfer-ai/flashinfer/pull/11302) | Data race | Intra-warp and inter-CTA WAR data races on the owner word in SM120 Sparse MLA `QuantizeAppendWinnerKernel` (`num_tokens > 256`) |
+|  | [#11303](https://github.com/flashinfer-ai/flashinfer/pull/11303) | Uninitialized memory, Memory access error | Mamba MTP `selective_state_update` leaves shared-memory `sram.dt` and `sram.state_dst_slots` uninitialized when `NTOKENS > num_threads`, causing illegal memory accesses and wrong outputs |
 | [Triton](https://github.com/triton-lang/triton) | [#12226](https://github.com/triton-lang/triton/pull/12226) | Numerical bug | FP16 underflow and overflow of E8M0 scales in `_upcast_from_mxfp` |
 | [TileLang](https://github.com/tile-ai/tilelang) | [#2699](https://github.com/tile-ai/tilelang/issues/2699) / [#2700](https://github.com/tile-ai/tilelang/pull/2700) | Data race, Miscompilation | `ThreadSync` missed `st.bulk`, causing a data race and wrong result in `chunk_intra_token_parallel` kernel on Blackwell (`sm_120`) |
 |  | [#2703](https://github.com/tile-ai/tilelang/issues/2703) | Data race, Miscompilation | `ThreadSync` missed `st.bulk`, causing a data race and wrong result in `deepseek_nsa_mean_pooling_fwd` kernel from `TileOPs` on Blackwell (`sm_120`) |
