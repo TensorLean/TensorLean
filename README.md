@@ -44,7 +44,7 @@ In our [paper](https://arxiv.org/abs/2612.05654), TensorLean evaluated all 143 k
 
 ## Correctness Bugs Found During Verification
 
-Below, we share 154 correctness bugs found during verification with TensorLean across FlashAttention-2/-3/-4, DeepGEMM, FlashInfer, CUTLASS, Liger Kernel, Triton, TileLang, and TileOPs. All have been reported to developers.
+Below, we share a growing list of correctness bugs found while verifying kernels with TensorLean. So far, we have reported 154 bugs to the developers of FlashAttention-2/-3/-4, DeepGEMM, FlashInfer, CUTLASS, Liger Kernel, Triton, TileLang, and TileOPs.
 
 | Library | Kernel | Unique Bugs Found (154 Total) |
 |---|---|---|
