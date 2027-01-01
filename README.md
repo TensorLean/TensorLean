@@ -44,9 +44,9 @@ In our [paper](https://arxiv.org/abs/2612.05654), TensorLean evaluated all 143 k
 
 ## Correctness Bugs Found During Verification
 
-Below, we share a growing list of correctness bugs found while verifying kernels with TensorLean. So far, we have reported 196 bugs to the developers of FlashAttention-2/-3/-4, DeepGEMM, FlashInfer, Flash Linear Attention, CUTLASS, Liger Kernel, Triton, TileLang, and TileOPs.
+Below, we share a growing list of correctness bugs found while verifying kernels with TensorLean. So far, we have reported 212 bugs to the developers of FlashAttention-2/-3/-4, DeepGEMM, FlashInfer, Flash Linear Attention, CUTLASS, Liger Kernel, Triton, TileLang, and TileOPs.
 
-| Library | Kernel | Unique Bugs Found (196 Total) |
+| Library | Kernel | Unique Bugs Found (212 Total) |
 |---|---|---|
 | [FlashAttention‑4](https://github.com/Dao-AILab/flash-attention) | FlashAttentionForwardSm90 | [#3165](https://github.com/Dao-AILab/flash-attention/issues/3165), [#3166](https://github.com/Dao-AILab/flash-attention/issues/3166) |
 |  | FlashAttentionForwardSm100 | [#3258](https://github.com/Dao-AILab/flash-attention/pull/3258), [#3261](https://github.com/Dao-AILab/flash-attention/issues/3261) |
@@ -85,6 +85,7 @@ Below, we share a growing list of correctness bugs found while verifying kernels
 |  | qkv\_tma\_setup\_prefill | [#11333](https://github.com/flashinfer-ai/flashinfer/issues/11333), [#11508](https://github.com/flashinfer-ai/flashinfer/issues/11508), [#11509](https://github.com/flashinfer-ai/flashinfer/issues/11509) |
 |  | qkv\_tma\_setup\_decode | [#11334](https://github.com/flashinfer-ai/flashinfer/issues/11334) |
 |  | cutlass\_mla\_decode | [#11240](https://github.com/flashinfer-ai/flashinfer/issues/11240) |
+|  | BatchMLAPagedAttentionKernel | [#11714](https://github.com/flashinfer-ai/flashinfer/issues/11714) |
 |  | ConcatMLAKKernel | [#11243](https://github.com/flashinfer-ai/flashinfer/issues/11243) |
 |  | msa\_sparse\_attention | [#11341](https://github.com/flashinfer-ai/flashinfer/issues/11341) |
 |  | SparsePagedAttentionKernel | [#11512](https://github.com/flashinfer-ai/flashinfer/issues/11512) |
@@ -111,9 +112,17 @@ Below, we share a growing list of correctness bugs found while verifying kernels
 |  | alphamoe\_nvfp4\_{aligned,routed}\_moe | [#11326](https://github.com/flashinfer-ai/flashinfer/issues/11326), [#11342](https://github.com/flashinfer-ai/flashinfer/issues/11342) |
 |  | moe\_hash\_topk\_fused | [#11346](https://github.com/flashinfer-ai/flashinfer/issues/11346) |
 |  | finalizeMoeRoutingKernel | [#11452](https://github.com/flashinfer-ai/flashinfer/issues/11452) |
-|  | moe\_bgmv\_\*\_kernel | [#11537](https://github.com/flashinfer-ai/flashinfer/issues/11537), [#11653](https://github.com/flashinfer-ai/flashinfer/issues/11653) |
-|  | allToAllMetadataDevice / computeCountAndIndiceDevice / moveIndiceDevice | [#11344](https://github.com/flashinfer-ai/flashinfer/issues/11344), [#11534](https://github.com/flashinfer-ai/flashinfer/issues/11534), [#11541](https://github.com/flashinfer-ai/flashinfer/issues/11541) |
+|  | moe\_bgmv\_\*\_kernel | [#11537](https://github.com/flashinfer-ai/flashinfer/issues/11537), [#11653](https://github.com/flashinfer-ai/flashinfer/issues/11653), [#11710](https://github.com/flashinfer-ai/flashinfer/issues/11710) |
+|  | allToAllMetadataDevice / computeCountAndIndiceDevice / moveIndiceDevice | [#11344](https://github.com/flashinfer-ai/flashinfer/issues/11344), [#11534](https://github.com/flashinfer-ai/flashinfer/issues/11534), [#11541](https://github.com/flashinfer-ai/flashinfer/issues/11541), [#11690](https://github.com/flashinfer-ai/flashinfer/issues/11690), [#11697](https://github.com/flashinfer-ai/flashinfer/issues/11697) / [#11699](https://github.com/flashinfer-ai/flashinfer/pull/11699) |
+|  | oneShotAllReduceKernel | [#11691](https://github.com/flashinfer-ai/flashinfer/issues/11691) |
+|  | twoShotAllReduceKernel | [#11702](https://github.com/flashinfer-ai/flashinfer/issues/11702) / [#11703](https://github.com/flashinfer-ai/flashinfer/pull/11703) |
+|  | lamport\_style\_one\_shot\_all\_reduce\_norm\_kernel | [#11716](https://github.com/flashinfer-ai/flashinfer/issues/11716), [#11719](https://github.com/flashinfer-ai/flashinfer/issues/11719) |
+|  | trtllm\_\*allreduce\_fusion (SyncComm / LamportComm) | [#11704](https://github.com/flashinfer-ai/flashinfer/issues/11704) |
+|  | pcie\_ipc\_all\_reduce (ipc\_\*push\_param\_kernel) | [#11723](https://github.com/flashinfer-ai/flashinfer/issues/11723) |
+|  | pcie\_ipc\_all\_gather / pcie\_ipc\_reduce\_scatter | [#11725](https://github.com/flashinfer-ai/flashinfer/issues/11725) |
 |  | selective\_state\_update | [#11239](https://github.com/flashinfer-ai/flashinfer/issues/11239), [#11303](https://github.com/flashinfer-ai/flashinfer/pull/11303), [#11317](https://github.com/flashinfer-ai/flashinfer/issues/11317), [#11328](https://github.com/flashinfer-ai/flashinfer/issues/11328), [#11337](https://github.com/flashinfer-ai/flashinfer/issues/11337), [#11339](https://github.com/flashinfer-ai/flashinfer/issues/11339), [#11343](https://github.com/flashinfer-ai/flashinfer/issues/11343), [#11442](https://github.com/flashinfer-ai/flashinfer/issues/11442), [#11443](https://github.com/flashinfer-ai/flashinfer/issues/11443), [#11444](https://github.com/flashinfer-ai/flashinfer/issues/11444), [#11445](https://github.com/flashinfer-ai/flashinfer/issues/11445), [#11488](https://github.com/flashinfer-ai/flashinfer/issues/11488), [#11518](https://github.com/flashinfer-ai/flashinfer/issues/11518) |
+|  | checkpointing\_ssu\_main\_kernel | [#11724](https://github.com/flashinfer-ai/flashinfer/issues/11724) |
+|  | Publish\*TensorMap\* / Publish\*CheckpointMap (KDA) | [#11712](https://github.com/flashinfer-ai/flashinfer/pull/11712) |
 |  | fused\_dit\_\* | [#11242](https://github.com/flashinfer-ai/flashinfer/issues/11242), [#11318](https://github.com/flashinfer-ai/flashinfer/issues/11318), [#11520](https://github.com/flashinfer-ai/flashinfer/issues/11520) |
 |  | FusedAddRMSNorm\*QuantKernel / RMSNormQuantKernel | [#11446](https://github.com/flashinfer-ai/flashinfer/issues/11446), [#11448](https://github.com/flashinfer-ai/flashinfer/issues/11448) |
 |  | generalLayerNorm | [#11449](https://github.com/flashinfer-ai/flashinfer/issues/11449), [#11451](https://github.com/flashinfer-ai/flashinfer/issues/11451) |
@@ -127,6 +136,9 @@ Below, we share a growing list of correctness bugs found while verifying kernels
 |  | kda\_gate\_{fwd,bwd}\_kernel | [#2457](https://github.com/fla-org/flash-linear-attention/issues/2457) |
 |  | layer\_norm\_gated\_bwd\_kernel / \_chunk\_cyfa\_qk\_norm\_bwd\_kernel | [#2458](https://github.com/fla-org/flash-linear-attention/issues/2458) |
 |  | gdn\_gate\_bwd\_kernel / chunk\_gate\_cumsum\_bwd\_\* | [#2459](https://github.com/fla-org/flash-linear-attention/issues/2459) |
+|  | chunk\_mesa\_net\_h\_kv\_bwd\_intra\_kernel\* | [#2483](https://github.com/fla-org/flash-linear-attention/issues/2483) |
+|  | parallel\_attn / parallel\_nsa / parallel\_stickbreaking\_attn / parallel\_simple\_gla | [#2484](https://github.com/fla-org/flash-linear-attention/issues/2484) |
+|  | chunk\_gla / chunk\_rwkv6 / cyfa / chunk\_ttt\_linear | [#2485](https://github.com/fla-org/flash-linear-attention/issues/2485) |
 | [CUTLASS](https://github.com/NVIDIA/cutlass) | CuTe DSL primitives | [#4172](https://github.com/NVIDIA/cutlass/issues/4172), [#4173](https://github.com/NVIDIA/cutlass/issues/4173), [#4174](https://github.com/NVIDIA/cutlass/issues/4174) |
 | [Triton](https://github.com/triton-lang/triton) | \_upcast\_from\_mxfp | [#12226](https://github.com/triton-lang/triton/pull/12226) |
 | [TileLang](https://github.com/tile-ai/tilelang) | chunk\_intra\_token\_parallel | [#2699](https://github.com/tile-ai/tilelang/issues/2699) / [#2700](https://github.com/tile-ai/tilelang/pull/2700) |
