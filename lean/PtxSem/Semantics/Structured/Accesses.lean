@@ -47,6 +47,8 @@ def Instr.memAccesses (L : Launch 𝕜) (tid : Nat) (th : Thread 𝕜) : Instr �
       | some q => [⟨.shared, q, size, true⟩]
       | none => []
     | _, _ => []
+  | .atom sp _ t _ a bs _ =>
+    MemAccess.elems sp ((th.addrIn? sp a).bind (L.placeOf tid sp · (bs.length * t.width.bytes))) t.width bs.length true
   | _ => []
 
 /-- The shared reads of a multiplicand's elements `(mn, k)`, `mn < rows`, `k < K`, as `wgMatrix`
@@ -100,6 +102,8 @@ def AsyncOp.memAccesses : AsyncOp → List MemAccess
     | .error _ => []
   -- a copy between CTAs' shared memory: the source, the destination
   | .smemCopy src dst size _ => [⟨.shared, src, size, false⟩, ⟨.shared, dst, size, true⟩]
+  -- clusterlaunchcontrol.try_cancel: 16-byte response written to each target's shared-memory cell
+  | .clcCancel _ targets _ => targets.map fun (dst, _) => ⟨.shared, dst, 16, true⟩
   | _ => []
 
 /-- The accesses of a warp collective of lanes `ws`: ldmatrix's and stmatrix's 16-byte rows (lane
