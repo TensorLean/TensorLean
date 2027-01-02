@@ -44,9 +44,9 @@ In our [paper](https://arxiv.org/abs/2612.05654), TensorLean evaluated all 143 k
 
 ## Correctness Bugs Found During Verification
 
-Below, we share a growing list of correctness bugs found while verifying kernels with TensorLean. So far, we have reported 212 bugs to the developers of FlashAttention-2/-3/-4, DeepGEMM, FlashInfer, Flash Linear Attention, CUTLASS, Liger Kernel, Triton, TileLang, and TileOPs.
+Below, we share a growing list of correctness bugs found while verifying kernels with TensorLean. So far, we have reported 222 bugs to the developers of FlashAttention-2/-3/-4, DeepGEMM, FlashInfer, Flash Linear Attention, CUTLASS, Liger Kernel, Triton, TileLang, and TileOPs.
 
-| Library | Kernel | Unique Bugs Found (212 Total) |
+| Library | Kernel | Unique Bugs Found (222 Total) |
 |---|---|---|
 | [FlashAttention‑4](https://github.com/Dao-AILab/flash-attention) | FlashAttentionForwardSm90 | [#3165](https://github.com/Dao-AILab/flash-attention/issues/3165), [#3166](https://github.com/Dao-AILab/flash-attention/issues/3166) |
 |  | FlashAttentionForwardSm100 | [#3258](https://github.com/Dao-AILab/flash-attention/pull/3258), [#3261](https://github.com/Dao-AILab/flash-attention/issues/3261) |
@@ -114,10 +114,17 @@ Below, we share a growing list of correctness bugs found while verifying kernels
 |  | finalizeMoeRoutingKernel | [#11452](https://github.com/flashinfer-ai/flashinfer/issues/11452) |
 |  | moe\_bgmv\_\*\_kernel | [#11537](https://github.com/flashinfer-ai/flashinfer/issues/11537), [#11653](https://github.com/flashinfer-ai/flashinfer/issues/11653), [#11710](https://github.com/flashinfer-ai/flashinfer/issues/11710) |
 |  | allToAllMetadataDevice / computeCountAndIndiceDevice / moveIndiceDevice | [#11344](https://github.com/flashinfer-ai/flashinfer/issues/11344), [#11534](https://github.com/flashinfer-ai/flashinfer/issues/11534), [#11541](https://github.com/flashinfer-ai/flashinfer/issues/11541), [#11690](https://github.com/flashinfer-ai/flashinfer/issues/11690), [#11697](https://github.com/flashinfer-ai/flashinfer/issues/11697) / [#11699](https://github.com/flashinfer-ai/flashinfer/pull/11699) |
+|  | moeA2ADispatchKernel / moeA2ACombineKernel / moeA2APrepareCombineKernel | [#11759](https://github.com/flashinfer-ai/flashinfer/issues/11759), [#11760](https://github.com/flashinfer-ai/flashinfer/issues/11760), [#11762](https://github.com/flashinfer-ai/flashinfer/issues/11762) |
+|  | moeA2ASentinelCombineKernel | [#11764](https://github.com/flashinfer-ai/flashinfer/issues/11764) |
+|  | helixAllToAllKernel | [#11761](https://github.com/flashinfer-ai/flashinfer/issues/11761) |
+|  | quantize\_bf16\_to\_nvfp4\_kernel | [#11765](https://github.com/flashinfer-ai/flashinfer/issues/11765) |
 |  | oneShotAllReduceKernel | [#11691](https://github.com/flashinfer-ai/flashinfer/issues/11691) |
 |  | twoShotAllReduceKernel | [#11702](https://github.com/flashinfer-ai/flashinfer/issues/11702) / [#11703](https://github.com/flashinfer-ai/flashinfer/pull/11703) |
 |  | lamport\_style\_one\_shot\_all\_reduce\_norm\_kernel | [#11716](https://github.com/flashinfer-ai/flashinfer/issues/11716), [#11719](https://github.com/flashinfer-ai/flashinfer/issues/11719) |
+|  | rms\_pre\_post\_norm\_kernel / one\_shot\_prenorm\_all\_reduce\_norm\_kernel | [#11768](https://github.com/flashinfer-ai/flashinfer/issues/11768) |
+|  | oneshotAllreduceFusionKernel / LamportFlags (MNNVL) | [#11763](https://github.com/flashinfer-ai/flashinfer/issues/11763), [#11766](https://github.com/flashinfer-ai/flashinfer/issues/11766) |
 |  | trtllm\_\*allreduce\_fusion (SyncComm / LamportComm) | [#11704](https://github.com/flashinfer-ai/flashinfer/issues/11704) |
+|  | moereduce\_\* / moefinalize\_allreduce\_fusion\_kernel\_oneshot\_lamport | [#11767](https://github.com/flashinfer-ai/flashinfer/issues/11767) |
 |  | pcie\_ipc\_all\_reduce (ipc\_\*push\_param\_kernel) | [#11723](https://github.com/flashinfer-ai/flashinfer/issues/11723) |
 |  | pcie\_ipc\_all\_gather / pcie\_ipc\_reduce\_scatter | [#11725](https://github.com/flashinfer-ai/flashinfer/issues/11725) |
 |  | selective\_state\_update | [#11239](https://github.com/flashinfer-ai/flashinfer/issues/11239), [#11303](https://github.com/flashinfer-ai/flashinfer/pull/11303), [#11317](https://github.com/flashinfer-ai/flashinfer/issues/11317), [#11328](https://github.com/flashinfer-ai/flashinfer/issues/11328), [#11337](https://github.com/flashinfer-ai/flashinfer/issues/11337), [#11339](https://github.com/flashinfer-ai/flashinfer/issues/11339), [#11343](https://github.com/flashinfer-ai/flashinfer/issues/11343), [#11442](https://github.com/flashinfer-ai/flashinfer/issues/11442), [#11443](https://github.com/flashinfer-ai/flashinfer/issues/11443), [#11444](https://github.com/flashinfer-ai/flashinfer/issues/11444), [#11445](https://github.com/flashinfer-ai/flashinfer/issues/11445), [#11488](https://github.com/flashinfer-ai/flashinfer/issues/11488), [#11518](https://github.com/flashinfer-ai/flashinfer/issues/11518) |
